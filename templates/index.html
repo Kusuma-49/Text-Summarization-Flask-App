@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Text Summarizer</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>AI Text Summarizer</h1>
+
+<form action="/summarize" method="POST">
+
+<textarea
+name="text"
+placeholder="Paste your text here..."
+required></textarea>
+
+<button type="submit">
+Summarize
+</button>
+
+</form>
+
+{% if summary %}
+
+<div class="result">
+
+<h2>Summary</h2>
+
+<p>{{ summary }}</p>
+
+<h3>
+Compression Ratio:
+{{ compression }}%
+</h3>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
